@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Create exactly one task file in tasks/ from a description or a PLAN.md section. Use when the user asks to plan, break down, or add a task. Do not implement the task.
+description: Create exactly one task file in tasks/ from a description or a PLAN.md section. Use when the user asks to plan, break down, or add a task. In bulk mode ("plan all"), create tasks for every PLAN.md section without per-task confirmation. Do not implement the task.
 ---
 
 # Plan
@@ -30,7 +30,17 @@ Turn one description or `PLAN.md` section into exactly one task file. Do not imp
 
 7. **Check verification.** The command must be non-interactive and have a clear `Expect`. If it needs a GUI, a TUI, or a prompt, use `Command: none` and `Expect: manual`. If you cannot define a check, ask.
 
-8. **Report and stop.** Print the path, title, checklist, and verification. Ask the user to confirm before `develop` runs.
+8. **Report and stop.** Print the path, title, checklist, and verification. Ask the user to confirm before `develop` runs. In bulk mode, skip the confirmation request; see Bulk mode.
+
+## Bulk mode
+
+Trigger: the user explicitly asks for all tasks from `PLAN.md`, e.g. `plan all` or "create all tasks from PLAN.md".
+
+- Create one task file per `PLAN.md` section, in section order, using the same template, checklist, and verification rules.
+- Do not ask for confirmation per task. Report each task (path and title) as it is created and continue.
+- Pick IDs incrementally: each new task uses the highest numeric prefix in `tasks/` plus 1.
+- If a stop condition applies to a section (ambiguous, files unidentifiable, verification undefined), skip that section, record it and the reason in the final report, and continue with the remaining sections. Do not stop the whole run for one bad section.
+- Finish with a summary: tasks created, sections skipped and why. Do not ask the user to confirm before `develop` runs.
 
 ## Template
 
@@ -104,4 +114,4 @@ Stop and ask the user when:
 - the verification cannot be defined,
 - an existing task already covers the request.
 
-Do not implement the task. Do not create more than one task file.
+Do not implement the task. Do not create more than one task file, except in bulk mode.
