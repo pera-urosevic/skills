@@ -1,6 +1,6 @@
-# Plan & Develop
+# Plan, Develop & Blueprint
 
-Two skills that split work into planning and implementation: `plan` writes one task file, `develop` executes it one checklist item at a time.
+Skills for planning, implementing, and documenting a codebase: `plan` writes one task file, `develop` executes it one checklist item at a time, and `blueprint` extracts a redevelopment spec from an existing project.
 
 ```
 plan ──▶ tasks/004-add-thing.md ──▶ confirm ──▶ develop 004 (BRIEF)
@@ -37,6 +37,16 @@ Each cycle handles **one checklist item** in two phases:
 
 Then it stops and waits. When every item is checked, the title gains `[DONE]`.
 
+## `blueprint`
+
+**Trigger:** "blueprint this", "analyze the codebase", "write a BLUEPRINT.md".
+
+Analyzes an existing repository and writes a single editable `BLUEPRINT.md` at the repo root. It extracts **intent and contracts** rather than transcribing code, flagging technical debt to leave behind.
+
+The document follows a fixed 9-section structure (Features, Purpose & Scope, Architecture Overview, Data Models & Persistence, Interfaces & Contracts, Key Workflows & Business Rules, Known Pain Points & Rewrite Guidance, Suggested Redevelopment Milestones, Open Questions) built for progressive disclosure: skimmable top level, detail in subsections.
+
+**Examples:** `blueprint/examples/` holds a worked example — [`example.md`](blueprint/examples/example.md) (a complete `BLUEPRINT.md` for a sample app) and `@blueprint/examples/example.pdf` (rendered version).
+
 ## Example
 
 ```
@@ -59,6 +69,11 @@ You: apply
 skills/
 ├── plan/SKILL.md
 ├── develop/SKILL.md
+├── blueprint/
+│   ├── SKILL.md
+│   └── examples/
+│       ├── example.md
+│       └── example.pdf
 └── README.md
 tasks/            ← lives next to the project code, never inside skills/
 └── 004-add-square-function.md
@@ -66,7 +81,7 @@ tasks/            ← lives next to the project code, never inside skills/
 
 ## Notes
 
-- Both skills stop and ask rather than guess when something is missing.
+- All skills stop and ask rather than guess when something is missing.
 - Verification must be non-interactive with a clear expectation; anything visual is marked `manual` and confirmed by you.
 - No checklist item is marked done while verification fails, and the next item is never started without your approval.
-- Full rules, templates, and stop conditions live in [`plan/SKILL.md`](plan/SKILL.md) and [`develop/SKILL.md`](develop/SKILL.md).
+- Full rules, templates, and stop conditions live in [`plan/SKILL.md`](plan/SKILL.md), [`develop/SKILL.md`](develop/SKILL.md), and [`blueprint/SKILL.md`](blueprint/SKILL.md).
