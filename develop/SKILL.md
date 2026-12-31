@@ -89,6 +89,7 @@ Only when every item is `[x]` and verification passes:
 - Change `# <title>` to `# <title> [DONE]`.
 - If `PLAN.md` exists, update it.
 - Report the completed task.
+- Offer to create a git commit with message "<task id> - <short task title>"
 
 ## Bulk mode
 
